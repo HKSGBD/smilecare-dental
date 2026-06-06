@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SmileCare Dental Clinic - Futuristic Dark-Mode Preview</title>
+	
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	
+	<link rel="stylesheet" href="dental-clinic-theme/assets/css/theme-styles.css">
+	<style>
+		/* ─── White × Royal Blue Light Theme ─── */
+		html, body { background: #ffffff !important; color: #475569; }
+		.bg-glow-decor { display: none !important; }
+
+		/* Header */
+		.site-header { background: rgba(255,255,255,0.92) !important; border-color: rgba(59,130,246,0.15) !important; box-shadow: 0 4px 24px rgba(0,0,0,0.07) !important; }
+		.site-header.scrolled { background: rgba(255,255,255,0.98) !important; box-shadow: 0 8px 32px rgba(0,0,0,0.1) !important; }
+		.site-title a { color: #0f172a !important; }
+		.site-title span { color: #2563eb !important; }
+		.menu a { color: #334155 !important; text-shadow: none !important; }
+		.menu a:hover { color: #2563eb !important; text-shadow: none !important; }
+
+		/* Hero — stays dark (video bg) */
+		.hero-section { background: #0c1528; }
+		.hero-container { grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding-top: 40px; }
+		.hero-title { font-size: clamp(2.8rem, 5.5vw, 4.4rem); line-height: 1.07; letter-spacing: -0.035em; font-weight: 800; color: #ffffff !important; }
+		.hero-badge { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 18px; background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3); border-radius: 999px; color: #93c5fd; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px; font-family: 'Inter', sans-serif; }
+		.hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 10px #3b82f6; animation: badgePulse 2.4s ease infinite; flex-shrink: 0; }
+		@keyframes badgePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+		.highlight-text { background: linear-gradient(110deg, #ffffff 0%, #93c5fd 60%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; }
+		.hero-description { font-size: 1.05rem; line-height: 1.75; color: #94a3b8; max-width: 480px; margin-bottom: 36px; }
+		.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+		.hero-stats { display: flex; gap: 36px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+		.stat-item { display: flex; flex-direction: column; }
+		.stat-num { font-family: 'Outfit', sans-serif; font-size: 1.65rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em; line-height: 1; }
+		.stat-num span { color: #60a5fa; font-size: 1.1rem; }
+		.stat-lbl { font-size: 0.75rem; color: #64748b; margin-top: 5px; letter-spacing: 0.08em; text-transform: uppercase; }
+		.hero-visual { position: relative; }
+		.visual-card { background: rgba(5,12,28,0.75); border: 1px solid rgba(59,130,246,0.2); border-radius: 24px; padding: 32px; position: relative; overflow: hidden; backdrop-filter: blur(20px); box-shadow: 0 40px 80px rgba(0,0,0,0.4); }
+		.visual-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(96,165,250,0.5), transparent); }
+		.visual-svg { width: 100%; max-width: 280px; display: block; margin: 0 auto; }
+		.rotator { animation: slowSpin 22s linear infinite; transform-origin: 200px 200px; }
+		@keyframes slowSpin { to { transform: rotate(360deg); } }
+		.floating-badge { position: absolute; display: flex; align-items: center; gap: 8px; background: rgba(5,10,24,0.92); border: 1px solid rgba(59,130,246,0.25); border-radius: 12px; padding: 10px 16px; font-size: 0.78rem; font-family: 'Outfit', sans-serif; font-weight: 600; color: #e2e8f0; backdrop-filter: blur(14px); white-space: nowrap; }
+		.badge-top { top: -12px; right: -12px; animation: floatY 4s ease-in-out infinite; }
+		.badge-bottom { bottom: -12px; left: -12px; animation: floatY 4s ease-in-out infinite 2s; }
+		.badge-icon { width: 16px; height: 16px; color: #60a5fa; flex-shrink: 0; }
+		@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+		/* Services - WHITE */
+		.services-section { background: #ffffff !important; border-top: 1px solid #f1f5f9; position: relative; overflow: hidden; }
+		.services-section::before { content: ''; position: absolute; width: 600px; height: 600px; right: -200px; top: -100px; background: radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 65%); pointer-events: none; }
+		.services-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 56px; }
+		.service-card { border-radius: 20px; padding: 36px 32px; position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease; cursor: default; }
+		.service-card:nth-child(1) { background: #f0f7ff; border: 1px solid rgba(59,130,246,0.18); }
+		.service-card:nth-child(2) { background: #f5f3ff; border: 1px solid rgba(99,102,241,0.2); margin-top: 32px; }
+		.service-card:nth-child(3) { background: #f0f9ff; border: 1px solid rgba(14,165,233,0.2); }
+		.service-card:hover { transform: translateY(-10px); box-shadow: 0 24px 48px rgba(37,99,235,0.12); }
+		.service-icon-box { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+		.service-card:nth-child(1) .service-icon-box { background: rgba(37,99,235,0.1); color: #2563eb; }
+		.service-card:nth-child(2) .service-icon-box { background: rgba(99,102,241,0.1); color: #6366f1; }
+		.service-card:nth-child(3) .service-icon-box { background: rgba(14,165,233,0.1); color: #0ea5e9; }
+		.service-title { font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px; letter-spacing: -0.015em; }
+		.service-excerpt { font-size: 0.9rem; line-height: 1.65; color: #64748b; margin-bottom: 24px; }
+		.service-link { font-size: 0.85rem; font-weight: 600; color: #2563eb; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.25s ease; }
+		.service-link:hover { gap: 10px; color: #1d4ed8; }
+
+		/* Section headers */
+		.section-header { margin-bottom: 56px; }
+		.sub-title { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #2563eb; margin-bottom: 16px; }
+		.section-title { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #0f172a !important; margin: 0 0 16px 0; }
+		.section-desc { font-size: 1rem; color: #64748b; line-height: 1.7; max-width: 560px; }
+		.text-center .section-desc { margin: 0 auto; }
+
+		/* Before/After */
+		.before-after-section { background: #f8fafc !important; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+
+		/* Trust Ticker */
+		.trust-ticker-section { background: #eff6ff !important; border-top: 1px solid #dbeafe !important; border-bottom: 1px solid #dbeafe !important; }
+		.ticker-item { color: #94a3b8 !important; }
+		.ticker-item svg { color: #3b82f6 !important; }
+
+		/* Stats */
+		.stats-section { background: #eff6ff !important; padding: 80px 0; }
+		.stat-card { background: #ffffff !important; border: 1px solid rgba(59,130,246,0.12) !important; border-radius: 18px !important; padding: 40px 28px !important; box-shadow: 0 4px 16px rgba(37,99,235,0.06) !important; }
+		.stat-card:hover { border-color: rgba(59,130,246,0.3) !important; box-shadow: 0 12px 32px rgba(37,99,235,0.12) !important; transform: translateY(-4px); }
+		.stat-card-icon { color: #2563eb !important; }
+		.stat-card-number { font-size: 3.5rem !important; letter-spacing: -0.05em !important; background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; background-clip: text !important; }
+		.stat-card-suffix { color: #3b82f6 !important; -webkit-text-fill-color: #3b82f6 !important; }
+		.stat-card-label { color: #64748b !important; }
+
+		/* Why Us */
+		.why-us-section { background: #ffffff !important; border-top: 1px solid #f1f5f9; }
+		.why-us-grid { margin-top: 56px; }
+		.why-card { background: #f8fafc !important; border-color: rgba(59,130,246,0.1) !important; border-radius: 18px !important; }
+		.why-card:hover { background: #eff6ff !important; border-color: rgba(59,130,246,0.25) !important; box-shadow: 0 12px 32px rgba(37,99,235,0.08) !important; }
+		.why-card::after { background: linear-gradient(90deg, #2563eb, #3b82f6) !important; }
+		.why-card:nth-child(even) { margin-top: 24px; }
+		.why-card-icon { background: rgba(37,99,235,0.08) !important; border: 1px solid rgba(59,130,246,0.15) !important; color: #2563eb !important; border-radius: 12px !important; }
+		.why-card h4 { color: #0f172a !important; }
+		.why-card p { color: #64748b !important; }
+
+		/* Testimonials */
+		.testimonials-section { background: #eff6ff !important; border-top: 1px solid #e2e8f0; }
+		.testimonial-card { background: #ffffff !important; border: 1px solid rgba(59,130,246,0.1) !important; border-radius: 20px !important; box-shadow: 0 4px 16px rgba(37,99,235,0.06) !important; }
+		.testimonial-card:hover { border-color: rgba(59,130,246,0.25) !important; box-shadow: 0 12px 32px rgba(37,99,235,0.1) !important; }
+		.testimonial-card:nth-child(2) { margin-top: 32px; }
+		.testimonial-stars span { color: #3b82f6 !important; filter: none !important; }
+		.testimonial-text { color: #334155 !important; }
+		.testimonial-avatar { background: linear-gradient(135deg, #1d4ed8, #3b82f6) !important; box-shadow: none !important; }
+		.testimonial-meta strong { color: #0f172a !important; }
+		.testimonial-meta span { color: #3b82f6 !important; }
+
+		/* Specialists */
+		.doctors-section { background: #ffffff !important; border-top: 1px solid #f1f5f9; }
+		.doctor-card { background: #f8fafc !important; border-color: rgba(59,130,246,0.1) !important; }
+		.doctor-name { color: #0f172a !important; }
+		.doctor-specialty { color: #2563eb !important; background: rgba(37,99,235,0.08) !important; }
+		.doctor-bio { color: #64748b !important; }
+
+		/* FAQs */
+		.faq-section { background: #f8fafc !important; border-top: 1px solid #f1f5f9; }
+		.faq-item { background: #ffffff !important; border-color: rgba(59,130,246,0.1) !important; }
+		.faq-question { color: #0f172a !important; }
+		.faq-answer { color: #64748b !important; }
+		.faq-toggle { color: #2563eb !important; }
+
+		/* About */
+		.about-section { background: #eff6ff !important; border-top: 1px solid #e2e8f0; }
+
+		/* Booking */
+		.booking-section { background: #ffffff !important; border-top: 1px solid #f1f5f9; }
+		.booking-card { background: #f8fafc !important; border-color: rgba(59,130,246,0.12) !important; }
+		.form-group label { color: #0f172a !important; }
+		.form-control { background: #ffffff !important; border-color: rgba(59,130,246,0.2) !important; color: #0f172a !important; -webkit-appearance: none; appearance: none; }
+		.form-control option { background: #ffffff; color: #0f172a; }
+		select.form-control { background-color: #ffffff !important; color: #0f172a !important; }
+		.booking-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+		.form-group-full { grid-column: 1 / -1; }
+		.form-control:focus { border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.1) !important; }
+
+		/* Footer stays dark */
+		.site-footer { background: #0f172a !important; }
+
+		/* Buttons */
+		.dclinic-btn-primary { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important; color: #ffffff !important; box-shadow: 0 4px 16px rgba(37,99,235,0.3) !important; }
+		.dclinic-btn-primary:hover { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important; box-shadow: 0 8px 28px rgba(37,99,235,0.4) !important; transform: translateY(-2px) !important; }
+		.dclinic-btn-outline { border-color: rgba(37,99,235,0.25) !important; color: #334155 !important; }
+		.dclinic-btn-outline:hover { border-color: #2563eb !important; color: #1d4ed8 !important; background: rgba(37,99,235,0.05) !important; }
+
+		/* Dividers */
+		.section-divider { background: linear-gradient(90deg, transparent, rgba(59,130,246,0.15), transparent) !important; }
+
+		/* Hide preview bar */
+		.preview-bar { display: none !important; }
+
+		/* Scroll trigger stagger */
+		.services-grid .service-card:nth-child(1) { transition-delay: 0s; }
+		.services-grid .service-card:nth-child(2) { transition-delay: 0.1s; }
+		.services-grid .service-card:nth-child(3) { transition-delay: 0.2s; }
+		.why-us-grid .why-card:nth-child(1) { transition-delay: 0s; }
+		.why-us-grid .why-card:nth-child(2) { transition-delay: 0.08s; }
+		.why-us-grid .why-card:nth-child(3) { transition-delay: 0.16s; }
+		.why-us-grid .why-card:nth-child(4) { transition-delay: 0.05s; }
+		.why-us-grid .why-card:nth-child(5) { transition-delay: 0.13s; }
+		.why-us-grid .why-card:nth-child(6) { transition-delay: 0.21s; }
+		.testimonials-grid .testimonial-card:nth-child(1) { transition-delay: 0s; }
+		.testimonials-grid .testimonial-card:nth-child(2) { transition-delay: 0.12s; }
+		.testimonials-grid .testimonial-card:nth-child(3) { transition-delay: 0.24s; }
+
+		@media (max-width: 768px) {
+			/* Hero */
+			.hero-container { grid-template-columns: 1fr !important; text-align: center; padding-top: 20px; gap: 24px; }
+			.hero-description { margin: 0 auto 28px; }
+			.hero-actions { justify-content: center; flex-direction: column; align-items: center; }
+			.hero-stats { justify-content: center; gap: 20px; flex-wrap: wrap; }
+			.hero-title { font-size: clamp(2rem, 8vw, 3rem) !important; }
+			.dental-chart-wrap { margin-top: 8px; }
+			.dental-svg { max-height: 220px; }
+
+			/* Services */
+			.services-grid { grid-template-columns: 1fr !important; gap: 16px; }
+			.service-card:nth-child(n) { margin-top: 0 !important; }
+
+			/* Stats */
+			.stats-grid { grid-template-columns: 1fr 1fr !important; gap: 16px; }
+
+			/* Why Us */
+			.why-us-grid { grid-template-columns: 1fr !important; }
+			.why-card:nth-child(even) { margin-top: 0 !important; }
+			.why-card:nth-child(n) { margin-top: 0 !important; }
+
+			/* Before/After */
+			.before-after-layout { flex-direction: column !important; }
+			.cases-tabs { flex-wrap: wrap; gap: 8px; }
+
+			/* Testimonials */
+			.testimonials-grid { grid-template-columns: 1fr !important; }
+			.testimonial-card:nth-child(n) { margin-top: 0 !important; }
+
+			/* Doctors */
+			.doctors-carousel { flex-direction: column; align-items: center; }
+			.doctor-card { width: 100% !important; max-width: 360px; }
+
+			/* Booking */
+			.booking-grid { grid-template-columns: 1fr !important; gap: 24px; }
+			.booking-form-grid { grid-template-columns: 1fr !important; }
+			.form-group-full { grid-column: 1 !important; }
+
+			/* Section headers */
+			.section-title { font-size: clamp(1.6rem, 6vw, 2.2rem) !important; }
+			.container { padding-left: 18px !important; padding-right: 18px !important; }
+			.py-section { padding-top: 60px !important; padding-bottom: 60px !important; }
+
+			/* Footer */
+			.footer-grid { grid-template-columns: 1fr !important; gap: 32px; }
+			.footer-bottom { flex-direction: column; text-align: center; gap: 12px; }
+		}
+
+		@media (max-width: 480px) {
+			.stats-grid { grid-template-columns: 1fr !important; }
+			.hero-stats { gap: 16px; }
+			.hero-badge { font-size: 0.65rem !important; padding: 6px 12px !important; }
+			.stat-card-number { font-size: 2.5rem !important; }
+			.dental-svg { max-height: 180px; }
+			.site-header { width: calc(100% - 24px) !important; }
+		}
+
+		/* Dental Chart */
+		.dental-chart-wrap { background: rgba(5,12,30,0.85); border: 1px solid rgba(59,130,246,0.2); border-radius: 20px; padding: 20px 16px 14px; position: relative; backdrop-filter: blur(20px); box-shadow: 0 32px 64px rgba(0,0,0,0.45); }
+		.dental-chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+		.dental-chart-label { font-family: 'Outfit',sans-serif; font-size: 0.8rem; font-weight: 700; color: #e2e8f0; letter-spacing: 0.05em; }
+		.dental-chart-hint { font-size: 0.7rem; color: #3b82f6; letter-spacing: 0.06em; animation: hintPulse 2s ease infinite; }
+		@keyframes hintPulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
+		.dental-svg { width: 100%; height: auto; display: block; }
+		.tooth-g { cursor: pointer; transition: transform 0.2s cubic-bezier(0.16,1,0.3,1); transform-box: fill-box; transform-origin: center; }
+		.tooth-g:hover { transform: scale(1.18); }
+		.tooth-g:hover path { fill: url(#tooth-shine-hover); stroke: #3b82f6; stroke-width: 2; }
+		.tooth-g:hover text { fill: #ffffff; font-weight: 700; }
+		.tooth-g.active-tooth path { fill: url(#tooth-shine-hover); stroke: #2563eb; stroke-width: 2.5; }
+		.tooth-g.active-tooth text { fill: #ffffff; }
+		.tooth-cusp-line { transition: opacity 0.2s ease; }
+		.tooth-g:hover .tooth-cusp-line { opacity: 0; }
+		.tooth-info-panel { display: flex; align-items: flex-start; gap: 10px; background: rgba(37,99,235,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; min-height: 72px; transition: all 0.3s ease; }
+		.tip-tooth-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1; }
+		.tip-body { flex: 1; min-width: 0; }
+		.tip-name { font-family: 'Outfit',sans-serif; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; margin-bottom: 2px; }
+		.tip-num { font-size: 0.68rem; color: #3b82f6; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
+		.tip-desc { font-size: 0.72rem; color: #94a3b8; line-height: 1.45; }
+		.tip-book-btn { display: none; margin-top: 8px; font-size: 0.7rem; font-weight: 700; color: #3b82f6; text-decoration: none; }
+		.tip-book-btn.visible { display: inline-block; }
+		.dental-chart-footer { display: flex; gap: 12px; justify-content: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.05); }
+		.dc-legend { font-size: 0.65rem; letter-spacing: 0.06em; }
+		.dc-legend.white { color: #bcd4f0; }
+		.dc-legend.blue { color: #3b82f6; }
+		.dc-legend.gray { color: #475569; }
+	</style>
+
+
+<header id="dclinic-site-header" class="site-header">
+	<div class="container header-container">
+		<div class="site-branding">
+			<h1 class="site-title"><a href="#" rel="home">SMILE<span>CARE</span></a></h1>
+			<p class="site-description">Painless & Modern Dentistry with a Caring Touch</p>
+		</div>
+
+		<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+			<span class="hamburger-line"></span>
+			<span class="hamburger-line"></span>
+			<span class="hamburger-line"></span>
+		</button>
+
+		<nav id="site-navigation" class="main-navigation">
+			<ul id="primary-menu" class="menu">
+				<li><a href="#home">Home</a></li>
+				<li><a href="#services">Services</a></li>
+				<li><a href="#transformations">Transformations</a></li>
+				<li><a href="#specialists">Our Specialists</a></li>
+				<li><a href="#faqs">FAQ</a></li>
+				<li><a href="#booking-section">Book Now</a></li>
+			</ul>
+			<div class="header-cta">
+				<a href="#booking-section" class="dclinic-btn dclinic-btn-primary">Book Appointment</a>
+			</div>
+		</nav>
+	</div>
+</header>
+
+<!-- Hero Section with Background Video -->
+<section id="home" class="hero-section">
+	<div class="hero-bg-wrap">
+		<video autoplay loop muted playsinline class="hero-video-bg">
+			<source src="https://videos.pexels.com/video-files/4490548/4490548-uhd_2560_1440_25fps.mp4" type="video/mp4">
+		</video>
+	</div>
+	
+	<div class="hero-overlay"></div>
+
+	<div class="hero-shapes">
+		<div class="shape shape-1"></div>
+		<div class="shape shape-2"></div>
+	</div>
+	
+	<div class="container hero-container">
+		<div class="hero-content js-scroll-trigger">
+			<span class="hero-badge">Dhaka's Most Trusted Dental Studio</span>
+			<h2 class="hero-title js-scroll-trigger">
+				<span class="split-text">Precision Dentistry,</span>
+				<span class="highlight-text split-text">Flawless Results.</span>
+			</h2>
+			<p class="hero-description">
+				We combine hospital-grade clinical excellence with a genuinely caring team. No pain, no anxiety — just the smile you deserve.
+			</p>
+			
+			<div class="hero-actions">
+				<a href="#booking-section" class="dclinic-btn dclinic-btn-primary dclinic-btn-lg">Book Appointment</a>
+				<a href="#services" class="dclinic-btn dclinic-btn-outline dclinic-btn-lg">Our Treatments</a>
+			</div>
+
+			<div class="hero-stats">
+				<div class="stat-item">
+					<span class="stat-num">15k<span>+</span></span>
+					<span class="stat-lbl">Happy Smiles</span>
+				</div>
+				<div class="stat-item">
+					<span class="stat-num">99.8<span>%</span></span>
+					<span class="stat-lbl">Success Rate</span>
+				</div>
+				<div class="stat-item">
+					<span class="stat-num">10<span>+</span></span>
+					<span class="stat-lbl">Expert Doctors</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="hero-visual js-scroll-trigger">
+			<!-- Interactive Dental Chart -->
+			<div class="dental-chart-wrap">
+				<div class="dental-chart-header">
+					<span class="dental-chart-label">Interactive Dental Chart</span>
+					<span class="dental-chart-hint">Hover or tap a tooth</span>
+				</div>
+
+				<!-- Tooth Info Popup -->
+				<div class="tooth-info-panel" id="toothInfoPanel">
+					<div class="tip-tooth-icon">🦷</div>
+					<div class="tip-body">
+						<div class="tip-name" id="tipName">—</div>
+						<div class="tip-num" id="tipNum"></div>
+						<div class="tip-desc" id="tipDesc">Hover over any tooth to learn about it.</div>
+					</div>
+					<a href="#booking-section" class="tip-book-btn" id="tipBook">Book Treatment →</a>
+				</div>
+
+				<!-- SVG Dental Chart — Universal Numbering 1–32 -->
+				<svg id="dentalChartSvg" viewBox="-10 0 400 330" xmlns="http://www.w3.org/2000/svg" class="dental-svg">
+					<defs>
+						<radialGradient id="tg-white" cx="30%" cy="20%" r="75%">
+							<stop offset="0%" stop-color="#ffffff"/>
+							<stop offset="55%" stop-color="#eaf3ff"/>
+							<stop offset="100%" stop-color="#c8ddf5"/>
+						</radialGradient>
+						<radialGradient id="tg-hover" cx="30%" cy="20%" r="75%">
+							<stop offset="0%" stop-color="#eff6ff"/>
+							<stop offset="50%" stop-color="#93c5fd"/>
+							<stop offset="100%" stop-color="#1d4ed8"/>
+						</radialGradient>
+						<filter id="tshadow" x="-25%" y="-25%" width="150%" height="150%">
+							<feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="rgba(37,99,235,0.2)"/>
+						</filter>
+						<linearGradient id="tooth-shine" x1="0%" y1="0%" x2="100%" y2="100%">
+						  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+						  <stop offset="40%" stop-color="#eaf3ff" stop-opacity="0.7"/>
+						  <stop offset="100%" stop-color="#b8d4f0" stop-opacity="1"/>
+						</linearGradient>
+						<linearGradient id="tooth-shine-hover" x1="0%" y1="0%" x2="100%" y2="100%">
+						  <stop offset="0%" stop-color="#eff6ff"/>
+						  <stop offset="100%" stop-color="#2563eb"/>
+						</linearGradient>
+					</defs>
+
+					<!-- ── UPPER JAW label ── -->
+					<text x="190" y="14" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter,sans-serif" letter-spacing="3" font-weight="500">UPPER JAW</text>
+
+					<!-- Universal Upper: 1(UR wisdom) → 8(UR central) | 9(UL central) → 16(UL wisdom) -->
+					<!-- Tooth 1 — UR Wisdom -->
+					<g class="tooth-g" data-tooth="1" data-name="Upper Right Wisdom Tooth" data-desc="3rd Molar. Erupts last, often extracted if crowded. Also called the wisdom tooth.">
+						<path d="M 7 77.8 Q 7 21.4 11.1 5.5 Q 14.95 -9.95 20 0.25 Q 25.05 -9.95 28.9 5.5 Q 33 21.4 33 77.8 Q 26.5 87.55 20 89 Q 13.5 87.55 7 77.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="20" y1="5.5" x2="20" y2="74.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="20" y="59" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">1</text>
+					</g>
+					<!-- Tooth 2 — UR 2nd Molar -->
+					<g class="tooth-g" data-tooth="2" data-name="Upper Right 2nd Molar" data-desc="Large molar for chewing. Common site for cavities and fillings.">
+						<path d="M 28 59.8 Q 28 15.4 32.1 28.3 Q 35.95 14.95 41 18.05 Q 46.05 14.95 49.9 28.3 Q 54 15.4 54 59.8 Q 47.5 69.55 41 71 Q 34.5 69.55 28 59.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="41" y1="18.05" x2="41" y2="56.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="41" y="47" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">2</text>
+					</g>
+					<!-- Tooth 3 — UR 1st Molar -->
+					<g class="tooth-g" data-tooth="3" data-name="Upper Right 1st Molar" data-desc="The strongest molar. First permanent tooth to erupt around age 6. Most important to protect.">
+						<path d="M 49 50.8 Q 49 3.6 53.1 18.7 Q 56.95 3.3 62 6.35 Q 67.05 3.3 70.9 18.7 Q 75 3.6 75 50.8 Q 68.5 60.55 62 62 Q 55.5 60.55 49 50.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="62" y1="6.35" x2="62" y2="47.4" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="62" y="38" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">3</text>
+					</g>
+					<!-- Tooth 4 — UR 2nd Premolar -->
+					<g class="tooth-g" data-tooth="4" data-name="Upper Right 2nd Premolar" data-desc="Bicuspid. Helps in chewing and is used as anchor for dental bridges.">
+						<path d="M 72 32.25 Q 72 19.5 76.95 13.8 Q 80.8 12 83 13.2 Q 85.2 12 89.05 13.8 Q 94 19.5 94 32.25 Q 89.6 39 83 42 Q 76.4 39 72 32.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="83" y1="13.2" x2="83" y2="29.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="83" y="31" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">4</text>
+					</g>
+					<!-- Tooth 5 — UR 1st Premolar -->
+					<g class="tooth-g" data-tooth="5" data-name="Upper Right 1st Premolar" data-desc="Bicuspid with two cusps. Sits between canine and molars, assists with chewing.">
+						<path d="M 93 26.25 Q 93 13.5 97.95 7.8 Q 101.8 6 104 7.2 Q 106.2 6 110.05 7.8 Q 115 13.5 115 26.25 Q 110.6 33 104 36 Q 97.4 33 93 26.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="104" y1="7.2" x2="104" y2="23.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="104" y="25" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">5</text>
+					</g>
+					<!-- Tooth 6 — UR Canine -->
+					<g class="tooth-g" data-tooth="6" data-name="Upper Right Canine" data-desc="The 'eye tooth'. Sharpest tooth, used for tearing food. Key in smile aesthetics and lip support.">
+						<path d="M 114 22.25 Q 114 11 117 8.75 Q 120.7 2.25 124 2 Q 127.3 2.25 131 8.75 Q 134 11 134 22.25 Q 129 29.75 124 32 Q 119 29.75 114 22.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="124" y="21" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">6</text>
+					</g>
+					<!-- Tooth 7 — UR Lateral Incisor -->
+					<g class="tooth-g" data-tooth="7" data-name="Upper Right Lateral Incisor" data-desc="Small front tooth next to central incisor. Often treated with veneers for cosmetic improvement.">
+						<path d="M 136 19.6 Q 136 5.6 137.8 1.12 L 152.2 1.12 Q 154 5.6 154 19.6 Q 150.4 25.9 145 27 Q 139.6 25.9 136 19.6 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="145" y="18" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">7</text>
+					</g>
+					<!-- Tooth 8 — UR Central Incisor -->
+					<g class="tooth-g" data-tooth="8" data-name="Upper Right Central Incisor" data-desc="Main front tooth. Highly visible in your smile — ideal candidate for whitening and veneers.">
+						<path d="M 156 18.6 Q 156 4.6 158 0.12 L 174 0.12 Q 176 4.6 176 18.6 Q 172 24.9 166 27 Q 160 24.9 156 18.6 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="166" y="17" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">8</text>
+					</g>
+
+					<!-- Tooth 9 — UL Central Incisor -->
+					<g class="tooth-g" data-tooth="9" data-name="Upper Left Central Incisor" data-desc="Main front tooth. Highly visible in your smile — ideal candidate for whitening and veneers.">
+						<path d="M 204 18.6 Q 204 4.6 206 0.12 L 222 0.12 Q 224 4.6 224 18.6 Q 220 24.9 214 27 Q 208 24.9 204 18.6 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="214" y="17" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">9</text>
+					</g>
+					<!-- Tooth 10 — UL Lateral Incisor -->
+					<g class="tooth-g" data-tooth="10" data-name="Upper Left Lateral Incisor" data-desc="Small front tooth next to central incisor. Often treated with veneers for cosmetic improvement.">
+						<path d="M 226 19.6 Q 226 5.6 227.8 1.12 L 242.2 1.12 Q 244 5.6 244 19.6 Q 240.4 25.9 235 27 Q 229.6 25.9 226 19.6 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="235" y="18" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">10</text>
+					</g>
+					<!-- Tooth 11 — UL Canine -->
+					<g class="tooth-g" data-tooth="11" data-name="Upper Left Canine" data-desc="The 'eye tooth'. Sharpest tooth, used for tearing food. Key in smile aesthetics and lip support.">
+						<path d="M 246 22.25 Q 246 11 249 8.75 Q 252.7 2.25 256 2 Q 259.3 2.25 263 8.75 Q 266 11 266 22.25 Q 261 29.75 256 32 Q 251 29.75 246 22.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="256" y="21" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">11</text>
+					</g>
+					<!-- Tooth 12 — UL 1st Premolar -->
+					<g class="tooth-g" data-tooth="12" data-name="Upper Left 1st Premolar" data-desc="Bicuspid with two cusps. Sits between canine and molars, assists with chewing.">
+						<path d="M 265 26.25 Q 265 13.5 269.95 7.8 Q 273.8 6 276 7.2 Q 278.2 6 282.05 7.8 Q 287 13.5 287 26.25 Q 282.6 33 276 36 Q 269.4 33 265 26.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="276" y1="7.2" x2="276" y2="23.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="276" y="25" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">12</text>
+					</g>
+					<!-- Tooth 13 — UL 2nd Premolar -->
+					<g class="tooth-g" data-tooth="13" data-name="Upper Left 2nd Premolar" data-desc="Bicuspid. Helps in chewing and is used as anchor for dental bridges.">
+						<path d="M 286 32.25 Q 286 19.5 290.95 13.8 Q 294.8 12 297 13.2 Q 299.2 12 303.05 13.8 Q 308 19.5 308 32.25 Q 303.6 39 297 42 Q 290.4 39 286 32.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="297" y1="13.2" x2="297" y2="29.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="297" y="31" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">13</text>
+					</g>
+					<!-- Tooth 14 — UL 1st Molar -->
+					<g class="tooth-g" data-tooth="14" data-name="Upper Left 1st Molar" data-desc="The strongest molar. First permanent tooth to erupt around age 6. Most important to protect.">
+						<path d="M 305 50.8 Q 305 3.6 309.1 18.7 Q 312.95 3.3 318 6.35 Q 323.05 3.3 326.9 18.7 Q 331 3.6 331 50.8 Q 324.5 60.55 318 62 Q 311.5 60.55 305 50.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="318" y1="6.35" x2="318" y2="47.4" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="318" y="38" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">14</text>
+					</g>
+					<!-- Tooth 15 — UL 2nd Molar -->
+					<g class="tooth-g" data-tooth="15" data-name="Upper Left 2nd Molar" data-desc="Large molar for chewing. Common site for cavities and fillings.">
+						<path d="M 326 59.8 Q 326 15.4 330.1 28.3 Q 333.95 14.95 339 18.05 Q 344.05 14.95 347.9 28.3 Q 352 15.4 352 59.8 Q 345.5 69.55 339 71 Q 332.5 69.55 326 59.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="339" y1="18.05" x2="339" y2="56.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="339" y="47" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">15</text>
+					</g>
+					<!-- Tooth 16 — UL Wisdom -->
+					<g class="tooth-g" data-tooth="16" data-name="Upper Left Wisdom Tooth" data-desc="3rd Molar. Erupts last, often extracted if crowded. Also called the wisdom tooth.">
+						<path d="M 347 77.8 Q 347 21.4 351.1 5.5 Q 354.95 -9.95 360 0.25 Q 365.05 -9.95 368.9 5.5 Q 373 21.4 373 77.8 Q 366.5 87.55 360 89 Q 353.5 87.55 347 77.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="360" y1="5.5" x2="360" y2="74.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="360" y="59" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">16</text>
+					</g>
+
+					<!-- ── JAW DIVIDER ── -->
+					<line x1="8" y1="162" x2="372" y2="162" stroke="#dbeafe" stroke-width="1" stroke-dasharray="5 4"/>
+					<text x="190" y="157" text-anchor="middle" fill="#60a5fa" font-size="7" font-family="Inter,sans-serif" letter-spacing="2" opacity="0.8">· · · MIDLINE · · ·</text>
+					<text x="190" y="176" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter,sans-serif" letter-spacing="3" font-weight="500">LOWER JAW</text>
+
+					<!-- Universal Lower: 17(LL wisdom) → 24(LL central) | 25(LR central) → 32(LR wisdom) -->
+					<!-- Tooth 17 — LL Wisdom -->
+					<g class="tooth-g" data-tooth="17" data-name="Lower Left Wisdom Tooth" data-desc="3rd Molar of lower jaw. Often impacted requiring surgical extraction.">
+						<path d="M 7 252.2 Q 7 237.6 11.1 253 Q 14.95 237.95 20 240.25 Q 25.05 237.95 28.9 253 Q 33 237.6 33 252.2 Q 26.5 272.55 20 276 Q 13.5 272.55 7 252.2 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="20" y1="240.25" x2="20" y2="269.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="20" y="274" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">17</text>
+					</g>
+					<!-- Tooth 18 — LL 2nd Molar -->
+					<g class="tooth-g" data-tooth="18" data-name="Lower Left 2nd Molar" data-desc="Large lower molar. Heavily involved in grinding and chewing food.">
+						<path d="M 28 262.2 Q 28 247.6 32.1 262.7 Q 35.95 248.95 41 251.25 Q 46.05 248.95 49.9 262.7 Q 54 247.6 54 262.2 Q 47.5 282.55 41 286 Q 34.5 282.55 28 262.2 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="41" y1="251.25" x2="41" y2="279.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="41" y="284" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">18</text>
+					</g>
+					<!-- Tooth 19 — LL 1st Molar -->
+					<g class="tooth-g" data-tooth="19" data-name="Lower Left 1st Molar" data-desc="Most important lower molar. First permanent tooth to decay in children. Protect with sealants.">
+						<path d="M 49 270.2 Q 49 255.6 53.1 270.7 Q 56.95 256.95 62 259.25 Q 67.05 256.95 70.9 270.7 Q 75 255.6 75 270.2 Q 68.5 290.55 62 294 Q 55.5 290.55 49 270.2 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="62" y1="259.25" x2="62" y2="287.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="62" y="292" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">19</text>
+					</g>
+					<!-- Tooth 20 — LL 2nd Premolar -->
+					<g class="tooth-g" data-tooth="20" data-name="Lower Left 2nd Premolar" data-desc="Assists in chewing. Often used as bridge anchor when adjacent teeth are missing.">
+						<path d="M 72 278.25 Q 72 270.75 76.95 269.8 Q 80.8 268 83 270.2 Q 85.2 268 89.05 269.8 Q 94 270.75 94 278.25 Q 89.6 292 83 303 Q 76.4 292 72 278.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="83" y1="270.2" x2="83" y2="297.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="83" y="299" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">20</text>
+					</g>
+					<!-- Tooth 21 — LL 1st Premolar -->
+					<g class="tooth-g" data-tooth="21" data-name="Lower Left 1st Premolar" data-desc="Bicuspid — has a large buccal cusp. Assists with chewing and bite alignment.">
+						<path d="M 93 283.25 Q 93 275.75 97.95 274.8 Q 101.8 273 104 275.2 Q 106.2 273 110.05 274.8 Q 115 275.75 115 283.25 Q 110.6 297 104 308 Q 97.4 297 93 283.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="104" y1="275.2" x2="104" y2="302.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="104" y="304" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">21</text>
+					</g>
+					<!-- Tooth 22 — LL Canine -->
+					<g class="tooth-g" data-tooth="22" data-name="Lower Left Canine" data-desc="Lower canine. Supports lip posture and aids biting function. Important for facial structure.">
+						<path d="M 114 287.75 Q 114 279.5 117 277 Q 120.7 270 124 274 Q 127.3 270 131 277 Q 134 279.5 134 287.75 Q 129 304.75 124 319 Q 119 304.75 114 287.75 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="124" y="308" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">22</text>
+					</g>
+					<!-- Tooth 23 — LL Lateral Incisor -->
+					<g class="tooth-g" data-tooth="23" data-name="Lower Left Lateral Incisor" data-desc="Narrow lower front tooth. Often straightened with braces or Invisalign for alignment.">
+						<path d="M 136 294.8 Q 136 285.6 137.8 282.88 L 152.2 282.88 Q 154 285.6 154 294.8 Q 150.4 307.9 145 321 Q 139.6 307.9 136 294.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="145" y="311" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">23</text>
+					</g>
+					<!-- Tooth 24 — LL Central Incisor -->
+					<g class="tooth-g" data-tooth="24" data-name="Lower Left Central Incisor" data-desc="Smallest front tooth. Visible when you smile and speak. Can chip easily.">
+						<path d="M 157 295.8 Q 157 286.6 158.8 283.88 L 173.2 283.88 Q 175 286.6 175 295.8 Q 171.4 308.9 166 322 Q 160.6 308.9 157 295.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="166" y="312" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">24</text>
+					</g>
+
+					<!-- Tooth 25 — LR Central Incisor -->
+					<g class="tooth-g" data-tooth="25" data-name="Lower Right Central Incisor" data-desc="Smallest front tooth. Visible when you smile and speak. Can chip easily.">
+						<path d="M 205 295.8 Q 205 286.6 206.8 283.88 L 221.2 283.88 Q 223 286.6 223 295.8 Q 219.4 308.9 214 322 Q 208.6 308.9 205 295.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="214" y="312" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">25</text>
+					</g>
+					<!-- Tooth 26 — LR Lateral Incisor -->
+					<g class="tooth-g" data-tooth="26" data-name="Lower Right Lateral Incisor" data-desc="Narrow lower front tooth. Often straightened with braces or Invisalign for alignment.">
+						<path d="M 226 294.8 Q 226 285.6 227.8 282.88 L 242.2 282.88 Q 244 285.6 244 294.8 Q 240.4 307.9 235 321 Q 229.6 307.9 226 294.8 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="235" y="311" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">26</text>
+					</g>
+					<!-- Tooth 27 — LR Canine -->
+					<g class="tooth-g" data-tooth="27" data-name="Lower Right Canine" data-desc="Lower canine. Supports lip posture and aids biting function. Important for facial structure.">
+						<path d="M 246 287.75 Q 246 279.5 249 277 Q 252.7 270 256 274 Q 259.3 270 263 277 Q 266 279.5 266 287.75 Q 261 304.75 256 319 Q 251 304.75 246 287.75 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<text x="256" y="308" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">27</text>
+					</g>
+					<!-- Tooth 28 — LR 1st Premolar -->
+					<g class="tooth-g" data-tooth="28" data-name="Lower Right 1st Premolar" data-desc="Bicuspid — has a large buccal cusp. Assists with chewing and bite alignment.">
+						<path d="M 265 283.25 Q 265 275.75 269.95 274.8 Q 273.8 273 276 275.2 Q 278.2 273 282.05 274.8 Q 287 275.75 287 283.25 Q 282.6 297 276 308 Q 269.4 297 265 283.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="276" y1="275.2" x2="276" y2="302.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="276" y="304" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">28</text>
+					</g>
+					<!-- Tooth 29 — LR 2nd Premolar -->
+					<g class="tooth-g" data-tooth="29" data-name="Lower Right 2nd Premolar" data-desc="Assists in chewing. Often used as bridge anchor when adjacent teeth are missing.">
+						<path d="M 286 278.25 Q 286 270.75 290.95 269.8 Q 294.8 268 297 270.2 Q 299.2 268 303.05 269.8 Q 308 270.75 308 278.25 Q 303.6 292 297 303 Q 290.4 292 286 278.25 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="297" y1="270.2" x2="297" y2="297.25" stroke="rgba(100,150,200,0.3)" stroke-width="0.7"/>
+						<text x="297" y="299" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">29</text>
+					</g>
+					<!-- Tooth 30 — LR 1st Molar -->
+					<g class="tooth-g" data-tooth="30" data-name="Lower Right 1st Molar" data-desc="Most important lower molar. First permanent tooth to decay in children. Protect with sealants.">
+						<path d="M 305 270.2 Q 305 255.6 309.1 270.7 Q 312.95 256.95 318 259.25 Q 323.05 256.95 326.9 270.7 Q 331 255.6 331 270.2 Q 324.5 290.55 318 294 Q 311.5 290.55 305 270.2 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="318" y1="259.25" x2="318" y2="287.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="318" y="292" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">30</text>
+					</g>
+					<!-- Tooth 31 — LR 2nd Molar -->
+					<g class="tooth-g" data-tooth="31" data-name="Lower Right 2nd Molar" data-desc="Large lower molar. Heavily involved in grinding and chewing food.">
+						<path d="M 326 262.2 Q 326 247.6 330.1 262.7 Q 333.95 248.95 339 251.25 Q 344.05 248.95 347.9 262.7 Q 352 247.6 352 262.2 Q 345.5 282.55 339 286 Q 332.5 282.55 326 262.2 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="339" y1="251.25" x2="339" y2="279.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="339" y="284" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">31</text>
+					</g>
+					<!-- Tooth 32 — LR Wisdom -->
+					<g class="tooth-g" data-tooth="32" data-name="Lower Right Wisdom Tooth" data-desc="3rd Molar of lower jaw. Often impacted requiring surgical extraction.">
+						<path d="M 347 252.2 Q 347 237.6 351.1 253 Q 354.95 237.95 360 240.25 Q 365.05 237.95 368.9 253 Q 373 237.6 373 252.2 Q 366.5 272.55 360 276 Q 353.5 272.55 347 252.2 Z" fill="url(#tooth-shine)" stroke="#c8ddf5" stroke-width="1.5" filter="url(#tshadow)"/>
+						<line x1="360" y1="240.25" x2="360" y2="269.5" stroke="rgba(100,150,200,0.3)" stroke-width="0.8"/>
+						<text x="360" y="274" text-anchor="middle" fill="#334155" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">32</text>
+					</g>
+				</svg>
+
+
+				<div class="dental-chart-footer">
+					<span class="dc-legend white">■ Healthy</span>
+					<span class="dc-legend blue">■ Selected</span>
+					<span class="dc-legend gray">· 32 Permanent Teeth</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services-section py-section">
+	<div class="bg-glow-decor" style="top: 10%; left: 5%;"></div>
+	<div class="bg-glow-decor" style="bottom: 10%; right: 5%;"></div>
+	
+	<div class="container">
+		<div class="section-header text-center js-scroll-trigger">
+			<span class="sub-title">Our Dental Services</span>
+			<h2 class="section-title split-text js-scroll-trigger">Expert Treatments Tailored For You</h2>
+			<p class="section-desc">We provide comprehensive dental care under one roof. Our modern approaches guarantee long-term oral health.</p>
+		</div>
+
+		<div class="services-grid">
+			<!-- Service 1 -->
+			<div class="service-card glass-card js-scroll-trigger">
+				<div class="service-icon-box">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+				</div>
+				<h3 class="service-title">Root Canal Treatment</h3>
+				<p class="service-excerpt">Save a damaged or infected tooth with our painless, single-session endodontic procedures — no extraction needed.</p>
+				<a href="#booking-section" class="service-link">Explore treatment &rarr;</a>
+			</div>
+			<!-- Service 2 -->
+			<div class="service-card glass-card js-scroll-trigger">
+				<div class="service-icon-box">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+				</div>
+				<h3 class="service-title">Cosmetic Teeth Whitening</h3>
+				<p class="service-excerpt">Clinical-grade whitening that moves 3–5 shades lighter in a single 45-minute session. Zero sensitivity formula.</p>
+				<a href="#booking-section" class="service-link" style="color:#818cf8">Explore treatment &rarr;</a>
+			</div>
+			<!-- Service 3 -->
+			<div class="service-card glass-card js-scroll-trigger">
+				<div class="service-icon-box">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6Z"/></svg>
+				</div>
+				<h3 class="service-title">Dental Implants</h3>
+				<p class="service-excerpt">The permanent and natural-looking solution for replacing missing teeth with durable porcelain crowns.</p>
+				<a href="#booking-section" class="service-link">Learn details &rarr;</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Before/After Slider Section -->
+<section id="transformations" class="before-after-section py-section">
+	<div class="container">
+		<div class="section-header text-center js-scroll-trigger">
+			<span class="sub-title">Before / After Gallery</span>
+			<h2 class="section-title split-text js-scroll-trigger">Smile Transformations</h2>
+			<p class="section-desc">See the real results of our cosmetic teeth whitening and alignment procedures.</p>
+		</div>
+
+		<div class="before-after-slider js-scroll-trigger">
+			<div class="img-before">
+				<img src="dental-clinic-theme/assets/images/teeth_before.png" alt="Teeth Before Treatment">
+				<span class="slider-label slider-label-before">Before (Shade A3)</span>
+			</div>
+			<div class="img-after">
+				<img src="dental-clinic-theme/assets/images/teeth_after.png" alt="Teeth After Treatment">
+				<span class="slider-label slider-label-after">After (Shade B1)</span>
+			</div>
+			<div class="slider-divider"></div>
+		</div>
+	</div>
+</section>
+<!-- Scroll Progress Bar (fixed) -->
+<div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+<!-- Cursor Glow (fixed) -->
+<div class="cursor-glow" id="cursor-glow"></div>
+
+<!-- Floating Particles Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Trust Ticker / Marquee -->
+<div class="trust-ticker-section">
+	<div class="ticker-track" id="trust-ticker">
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+			15,000+ Patients Treated
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+			100% Sterile &amp; ISO Certified
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+			Same-Day Emergency Appointments
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6Z"/></svg>
+			ISO 9001 Quality Standard
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+			99.8% Success Rate
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+			Pain-Free Advanced Dentistry
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+			15,000+ Patients Treated
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+			100% Sterile &amp; ISO Certified
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+			Same-Day Emergency Appointments
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6Z"/></svg>
+			ISO 9001 Quality Standard
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+			99.8% Success Rate
+		</div>
+		<div class="ticker-separator"></div>
+		<div class="ticker-item">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+			Pain-Free Advanced Dentistry
+		</div>
+	</div>
+</div>
+
+<!-- Animated Statistics Section -->
+<section class="stats-section">
+	<div class="container">
+		<div class="stats-grid">
+			<div class="stat-card js-scroll-trigger tilt-card">
+				<div class="stat-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+				</div>
+				<div class="stat-card-number"><span class="count-up" data-target="15000" data-duration="2200">0</span><span class="stat-card-suffix">+</span></div>
+				<div class="stat-card-label">Happy Patients Treated</div>
+			</div>
+			<div class="stat-card js-scroll-trigger tilt-card">
+				<div class="stat-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+				</div>
+				<div class="stat-card-number"><span class="count-up" data-target="99.8" data-duration="2000" data-decimal="true">0</span><span class="stat-card-suffix">%</span></div>
+				<div class="stat-card-label">Treatment Success Rate</div>
+			</div>
+			<div class="stat-card js-scroll-trigger tilt-card">
+				<div class="stat-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+				</div>
+				<div class="stat-card-number"><span class="count-up" data-target="10" data-duration="1500">0</span><span class="stat-card-suffix">+</span></div>
+				<div class="stat-card-label">Expert Dental Specialists</div>
+			</div>
+			<div class="stat-card js-scroll-trigger tilt-card">
+				<div class="stat-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+				</div>
+				<div class="stat-card-number"><span class="count-up" data-target="12" data-duration="1800">0</span><span class="stat-card-suffix">+</span></div>
+				<div class="stat-card-label">Years of Excellence</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Why Choose Us Section -->
+<section class="why-us-section">
+	<div class="container">
+		<div class="section-header text-center js-scroll-trigger">
+			<span class="sub-title">Why SmileCare</span>
+			<h2 class="section-title split-text js-scroll-trigger">Why Thousands Trust Us</h2>
+			<p class="section-desc">We combine clinical excellence with a compassionate approach that puts your comfort first.</p>
+		</div>
+		<div class="why-us-grid">
+			<div class="why-card js-scroll-trigger tilt-card">
+				<div class="why-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+				</div>
+				<h4>Hospital-Grade Sterilization</h4>
+				<p>Every instrument is autoclaved and individually packaged using ISO-certified protocols. Your health is non-negotiable.</p>
+			</div>
+			<div class="why-card js-scroll-trigger tilt-card">
+				<div class="why-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+				</div>
+				<h4>Advanced Digital X-Ray</h4>
+				<p>Our digital radiology exposes patients to 90% less radiation than traditional film X-rays for safer, faster diagnostics.</p>
+			</div>
+			<div class="why-card js-scroll-trigger tilt-card">
+				<div class="why-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+				</div>
+				<h4>Flexible Appointment Hours</h4>
+				<p>Open 6 days a week including evenings. Book online in under 60 seconds and receive instant slot confirmation.</p>
+			</div>
+			<div class="why-card js-scroll-trigger tilt-card">
+				<div class="why-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6Z"/></svg>
+				</div>
+				<h4>Pain-Free Guarantee</h4>
+				<p>We use the latest topical anesthetics and gentle techniques. Most patients report feeling nothing at all during procedures.</p>
+			</div>
+			<div class="why-card js-scroll-trigger tilt-card">
+				<div class="why-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+				</div>
+				<h4>Board-Certified Specialists</h4>
+				<p>Every doctor on our team holds international certifications and participates in continuous professional education programs.</p>
+			</div>
+			<div class="why-card js-scroll-trigger tilt-card">
+				<div class="why-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+				</div>
+				<h4>Personalized Care Plans</h4>
+				<p>No two smiles are the same. We craft individual treatment plans tailored to your unique oral health needs and goals.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Patient Testimonials Section -->
+<section class="testimonials-section">
+	<div class="container">
+		<div class="section-header text-center js-scroll-trigger">
+			<span class="sub-title">Real Patient Stories</span>
+			<h2 class="section-title split-text js-scroll-trigger">What Our Patients Say</h2>
+			<p class="section-desc">Thousands of patients trust us with their smiles. Here's what some of them have to say about their experience.</p>
+		</div>
+		<div class="testimonials-grid">
+			<div class="testimonial-card js-scroll-trigger tilt-card">
+				<div class="testimonial-stars">
+					<span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+				</div>
+				<p class="testimonial-text">"I used to dread going to the dentist, but SmileCare completely changed that. The team was so gentle and professional. My root canal was completely pain-free! I actually fell asleep during the procedure."</p>
+				<div class="testimonial-author">
+					<div class="testimonial-avatar">RK</div>
+					<div class="testimonial-meta">
+						<strong>Rafiq Karim</strong>
+						<span>Root Canal Treatment</span>
+					</div>
+				</div>
+			</div>
+			<div class="testimonial-card js-scroll-trigger tilt-card">
+				<div class="testimonial-stars">
+					<span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+				</div>
+				<p class="testimonial-text">"The teeth whitening results were absolutely stunning! My shade went from A3 to B1 in a single session. I couldn't stop smiling for weeks. The staff was friendly and the clinic is spotlessly clean."</p>
+				<div class="testimonial-author">
+					<div class="testimonial-avatar" style="background: linear-gradient(135deg, #10b981, #6366f1);">TI</div>
+					<div class="testimonial-meta">
+						<strong>Tasnim Islam</strong>
+						<span>Cosmetic Teeth Whitening</span>
+					</div>
+				</div>
+			</div>
+			<div class="testimonial-card js-scroll-trigger tilt-card">
+				<div class="testimonial-stars">
+					<span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+				</div>
+				<p class="testimonial-text">"Brought my 7-year-old daughter here and she actually wants to come back! Dr. Elena was incredible with her. The digital booking system is so convenient — booked in 30 seconds flat. Highly recommended!"</p>
+				<div class="testimonial-author">
+					<div class="testimonial-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">NH</div>
+					<div class="testimonial-meta">
+						<strong>Nasrin Hossain</strong>
+						<span>Pediatric Dentistry</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Specialists Section (Carousel) -->
+<section id="specialists" class="doctors-section py-section">
+	<div class="bg-glow-decor" style="top: 15%; right: 10%;"></div>
+	
+	<div class="container">
+		<div class="section-header text-center js-scroll-trigger">
+			<span class="sub-title">Expert Care Team</span>
+			<h2 class="section-title split-text js-scroll-trigger">Meet Our Dental Specialists</h2>
+			<p class="section-desc">Our dedicated team combines years of clinical experience with a warm, empathetic touch.</p>
+		</div>
+
+		<div class="doctors-carousel-wrapper js-scroll-trigger">
+			<button class="carousel-nav-btn prev-btn" id="carousel-prev" aria-label="Previous Doctor" disabled>&larr;</button>
+			
+			<div class="doctors-carousel" id="doctors-carousel">
+				<!-- Doctor 1 -->
+				<div class="doctor-card">
+					<div class="doctor-image-wrap">
+						<img src="dental-clinic-theme/assets/images/dentist_doctor.png" alt="Dr. Sarah Carter">
+					</div>
+					<div class="doctor-details">
+						<h3 class="doctor-name">Dr. Sarah Carter</h3>
+						<div class="doctor-specialty">Orthodontist</div>
+						<p class="doctor-bio">Dr. Sarah Carter is a leading Orthodontist with over 12 years of experience. She specializes in modern alignment techniques, including Invisalign and clear braces, helping patients achieve their dream smiles.</p>
+						<div class="doctor-social">
+							<a href="#" aria-label="Facebook">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+							</a>
+							<a href="#" aria-label="Twitter">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+							</a>
+							<a href="#" aria-label="LinkedIn">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Doctor 2 -->
+				<div class="doctor-card">
+					<div class="doctor-image-wrap">
+						<img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400" alt="Dr. Marcus Vance">
+					</div>
+					<div class="doctor-details">
+						<h3 class="doctor-name">Dr. Marcus Vance</h3>
+						<div class="doctor-specialty">Cosmetic Dentist</div>
+						<p class="doctor-bio">Dr. Marcus Vance is a renowned cosmetic dentist specializing in aesthetic restorations, veneers, and smile design. He is passionate about combining art and science to craft natural, stunning smiles.</p>
+						<div class="doctor-social">
+							<a href="#" aria-label="Facebook">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+							</a>
+							<a href="#" aria-label="Twitter">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+							</a>
+							<a href="#" aria-label="LinkedIn">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Doctor 3 -->
+				<div class="doctor-card">
+					<div class="doctor-image-wrap">
+						<img src="dental-clinic-theme/assets/images/doctor-elena.png" alt="Dr. Elena Rostova">
+					</div>
+					<div class="doctor-details">
+						<h3 class="doctor-name">Dr. Elena Rostova</h3>
+						<div class="doctor-specialty">Pediatric Dentist</div>
+						<p class="doctor-bio">Dr. Elena Rostova is a gentle and friendly pediatric dentist dedicated to making dental visits a fun, stress-free experience for children of all ages. She focuses on preventative care.</p>
+						<div class="doctor-social">
+							<a href="#" aria-label="Facebook">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+							</a>
+							<a href="#" aria-label="Twitter">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+							</a>
+							<a href="#" aria-label="LinkedIn">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<button class="carousel-nav-btn next-btn" id="carousel-next-btn" aria-label="Next Doctor">&rarr;</button>
+		</div>
+	</div>
+</section>
+
+<!-- FAQ Section -->
+<section id="faqs" class="faq-section py-section">
+	<div class="container container-narrow">
+		<div class="section-header text-center js-scroll-trigger">
+			<span class="sub-title">FAQ</span>
+			<h2 class="section-title split-text js-scroll-trigger">Frequently Asked Questions</h2>
+			<p class="section-desc">Have questions? We have compiled responses to help you understand our clinical approaches and treatments.</p>
+		</div>
+
+		<div class="faq-accordion js-scroll-trigger">
+			<!-- FAQ 1 -->
+			<div class="faq-item">
+				<button class="faq-header">
+					<span>How often should I schedule a dental cleaning?</span>
+					<span class="faq-icon-wrap">
+						<svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+					</span>
+				</button>
+				<div class="faq-content">
+					<div class="faq-content-inner">
+						<p>We recommend visiting us for a professional scaling and dental cleaning every 6 months. This helps eliminate tartar that standard brushing cannot reach, preventing gum disease and cavities.</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- FAQ 2 -->
+			<div class="faq-item">
+				<button class="faq-header">
+					<span>Is root canal treatment painful?</span>
+					<span class="faq-icon-wrap">
+						<svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+					</span>
+				</button>
+				<div class="faq-content">
+					<div class="faq-content-inner">
+						<p>Not at all! With modern rotary diagnostics and localized anesthetics, a root canal is as comfortable as a standard filling. Our primary goal is to relieve the severe pain caused by tooth infection, not create more.</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- FAQ 3 -->
+			<div class="faq-item">
+				<button class="faq-header">
+					<span>How long do cosmetic teeth whitening results last?</span>
+					<span class="faq-icon-wrap">
+						<svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+					</span>
+				</button>
+				<div class="faq-content">
+					<div class="faq-content-inner">
+						<p>Teeth whitening results typically last from 1 to 3 years, depending on dietary habits. To prolong the bright shade, we recommend avoiding heavy stain-causing substances like coffee, tea, and tobacco immediately after the procedure.</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- FAQ 4 -->
+			<div class="faq-item">
+				<button class="faq-header">
+					<span>What should I do in a dental emergency?</span>
+					<span class="faq-icon-wrap">
+						<svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+					</span>
+				</button>
+				<div class="faq-content">
+					<div class="faq-content-inner">
+						<p>If you experience severe pain, swelling, or have a broken tooth, contact our hotline immediately. We allocate dedicated emergency slots daily to treat urgent cases without delay.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Booking Section -->
+<section id="booking-section" class="booking-section py-section">
+	<div class="container booking-grid-layout">
+		<div class="booking-info-panel js-scroll-trigger">
+			<span class="sub-title">Online Scheduling</span>
+			<h2 class="section-title split-text js-scroll-trigger">Book A Secure Time Slot Instantly</h2>
+			<p>Our scheduling engine is real-time and prevents double-booking. Simply select your desired treatment date, choose an available hour slot, and provide your basic contact details. We will confirm your session right away.</p>
+			
+			<div class="booking-security-badge">
+				<div class="security-badge-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+				</div>
+				<div>
+					<strong>Secure Booking Protection</strong>
+					<p>Your personal credentials are fully encrypted and protected. Zero external tracking cookies.</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="booking-form-panel glass-card js-scroll-trigger">
+			<div class="dclinic-booking-wrapper">
+				<div class="dclinic-booking-header">
+					<h3>Schedule an Appointment</h3>
+					<p>Select a service, date, and preferred time slot. We will confirm your visit instantly.</p>
+				</div>
+
+				<form id="dclinic-booking-form" method="post" class="dclinic-form">
+					<div class="dclinic-form-group">
+						<label for="dclinic-service">Select Dental Service *</label>
+						<select name="service_id" id="dclinic-service" required>
+							<option value="0">General Dental Consultation</option>
+							<option value="1">Root Canal Treatment</option>
+							<option value="2">Cosmetic Teeth Whitening</option>
+							<option value="3">Dental Implants</option>
+							<option value="4">Pediatric Dentistry</option>
+						</select>
+					</div>
+					<div class="dclinic-form-group" style="margin-top:12px;">
+					  <label for="dclinic-tooth" style="display:flex;align-items:center;gap:8px;">
+					    Affected Tooth Number
+					    <span style="font-size:0.72rem;font-weight:400;color:#94a3b8;background:#f1f5f9;padding:2px 8px;border-radius:999px;">Optional — click chart above</span>
+					  </label>
+					  <input type="text" name="tooth_number" id="dclinic-tooth" placeholder="e.g. Tooth #8 — Upper Right Central Incisor" readonly style="cursor:pointer;background:#f8faff;">
+					</div>
+
+					<div class="dclinic-form-grid">
+						<div class="dclinic-form-group">
+							<label for="dclinic-date">Preferred Date *</label>
+							<input type="date" name="date" id="dclinic-date" required>
+						</div>
+
+						<div class="dclinic-form-group">
+							<label for="dclinic-time">Available Time Slot *</label>
+							<select name="time_slot" id="dclinic-time" disabled required>
+								<option value="">Choose a date first...</option>
+								<option value="09:00 AM">09:00 AM - 10:00 AM</option>
+								<option value="10:00 AM">10:00 AM - 11:00 AM</option>
+								<option value="11:00 AM">11:00 AM - 12:00 PM</option>
+								<option value="12:00 PM">12:00 PM - 01:00 PM</option>
+								<option value="02:00 PM">02:00 PM - 03:00 PM</option>
+								<option value="03:00 PM">03:00 PM - 04:00 PM</option>
+								<option value="04:00 PM">04:00 PM - 05:00 PM</option>
+								<option value="05:00 PM">05:00 PM - 06:00 PM</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="dclinic-form-group">
+						<label for="dclinic-name">Full Name *</label>
+						<input type="text" name="patient_name" id="dclinic-name" placeholder="Enter your full name" required>
+					</div>
+
+					<div class="dclinic-form-grid">
+						<div class="dclinic-form-group">
+							<label for="dclinic-email">Email Address *</label>
+							<input type="email" name="patient_email" id="dclinic-email" placeholder="name@example.com" required>
+						</div>
+
+						<div class="dclinic-form-group">
+							<label for="dclinic-phone">Phone Number *</label>
+							<input type="tel" name="patient_phone" id="dclinic-phone" placeholder="01XXXXXXXXX" required>
+						</div>
+					</div>
+
+					<button type="submit" id="dclinic-submit-btn" class="dclinic-btn dclinic-btn-primary">
+						<span class="btn-text">Book Appointment Now</span>
+						<span class="btn-spinner hidden"></span>
+					</button>
+
+					<div id="dclinic-booking-message" class="dclinic-message"></div>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Footer Section -->
+<footer id="dclinic-site-footer" class="site-footer">
+	<div class="container footer-grid">
+		<div class="footer-col footer-about">
+			<h3>SMILE<span>CARE</span></h3>
+			<p class="tagline">Dhaka's Professional Dental Healthcare</p>
+			<p class="human-touch-note">Providing gentle, personalized, and stress-free dental care for you and your family. Your smile is our signature.</p>
+			
+			<div class="footer-socials">
+				<a href="#" class="social-icon" aria-label="Facebook">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+				</a>
+				<a href="#" class="social-icon" aria-label="Instagram">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+				</a>
+				<a href="#" class="social-icon" aria-label="Twitter">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+				</a>
+				<a href="#" class="social-icon" aria-label="LinkedIn">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+				</a>
+			</div>
+		</div>
+
+		<div class="footer-col footer-contact" id="contact">
+			<h4>Contact Info & Hours</h4>
+			
+			<div class="contact-details">
+				<div class="contact-item">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+					<span><a href="tel:+880 1712-345678">+880 1712-345678</a></span>
+				</div>
+				<div class="contact-item">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+					<span><a href="mailto:info@smilecaredental.com">info@smilecaredental.com</a></span>
+				</div>
+				<div class="contact-item">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+					<span>House 42, Road 11, Banani, Dhaka, Bangladesh</span>
+				</div>
+				<div class="contact-item hours-item">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+					<div>
+						<strong>Opening Hours:</strong>
+						<p>Sat - Thu: 09:00 AM - 08:00 PM (Friday Closed)</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-col footer-col-map">
+			<h4>Our Location</h4>
+			<div class="google-map-container">
+				<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.0505470438137!2d90.40092107590822!3d23.7812169874836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f131!3m3!1m2!1s0x3755c70b809cb9f3%3A0xe54e38c35e610d48!2sBanani%20Graveyard!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+			</div>
+		</div>
+	</div>
+
+	<div class="footer-bottom">
+		<div class="container footer-bottom-container">
+			<p class="copyright">&copy; 2026 SmileCare Dental. All Rights Reserved.</p>
+			<p class="designer">Designed with care for healthy smiles.</p>
+		</div>
+	</div>
+</footer>
+
+<!-- INTERCEPT AJAX CALLS TO MOCK WORDPRESS SERVER BEHAVIOR IN STANDALONE PREVIEW -->
+<script>
+	// Mock localized object expected by theme.js
+	window.dclinic_ajax_obj = {
+		ajax_url: 'http://localhost/mock-admin-ajax.php',
+		nonce: 'mock_nonce_123456789'
+	};
+
+	// Mocking Fetch API for standalone client-side demo
+	const originalFetch = window.fetch;
+	window.fetch = function(url, options) {
+		if (url.includes('mock-admin-ajax.php')) {
+			const body = new URLSearchParams(options.body);
+			const action = body.get('action');
+			
+			if (action === 'dclinic_check_availability') {
+				const date = body.get('date');
+				const appointments = JSON.parse(localStorage.getItem('mock_appointments') || '[]');
+				const booked = appointments.filter(a => a.date === date).map(a => a.time_slot);
+				
+				return new Promise((resolve) => {
+					setTimeout(() => {
+						resolve({
+							json: () => Promise.resolve({ success: true, data: { booked_slots: booked } })
+						});
+					}, 400); // Artificial delay to simulate network latency
+				});
+			} else if (action === 'dclinic_analyze_smile') {
+				return new Promise((resolve) => {
+					setTimeout(() => {
+						resolve({
+							json: () => Promise.resolve({
+								success: true,
+								data: {
+									shadeBefore: 'A3',
+									shadeAfter: 'B1',
+									alignment: '98.4% Optimal Alignment',
+									treatmentText: 'Cosmetic Teeth Whitening',
+									recommendedServiceId: '2'
+								}
+							})
+						});
+					}, 400);
+				});
+			} else if (action === 'dclinic_book_appointment') {
+				const date = body.get('date');
+				const time_slot = body.get('time_slot');
+				const name = body.get('patient_name');
+				
+				const appointments = JSON.parse(localStorage.getItem('mock_appointments') || '[]');
+				const isBooked = appointments.some(a => a.date === date && a.time_slot === time_slot);
+				
+				return new Promise((resolve) => {
+					setTimeout(() => {
+						if (isBooked) {
+							resolve({
+								json: () => Promise.resolve({ success: false, data: { message: 'Apologies, this slot has just been booked. Please choose another time.' } })
+							});
+						} else {
+							appointments.push({ date, time_slot, name });
+							localStorage.setItem('mock_appointments', JSON.stringify(appointments));
+							resolve({
+								json: () => Promise.resolve({ success: true, data: { message: 'Your appointment has been successfully scheduled! We look forward to seeing you.' } })
+							});
+						}
+					}, 800); // Artificial delay to simulate save action
+				});
+			}
+		}
+		return originalFetch(url, options);
+	};
+</script>
+
+<!-- Load Custom Theme Script -->
+<script src="dental-clinic-theme/assets/js/theme.js" defer></script>
+
+<script>
+(function(){
+  var teeth = document.querySelectorAll('.tooth-g');
+  var tipName = document.getElementById('tipName');
+  var tipNum = document.getElementById('tipNum');
+  var tipDesc = document.getElementById('tipDesc');
+  var tipBook = document.getElementById('tipBook');
+  var panel = document.getElementById('toothInfoPanel');
+  var serviceSelect = document.getElementById('dclinic-service');
+  var toothInput = document.getElementById('dclinic-tooth');
+  var active = null;
+
+  // Map tooth number → service value
+  var toothServiceMap = {
+    // Wisdom teeth → General Consultation (0)
+    '1':0,'16':0,'17':0,'32':0,
+    // Molars → Root Canal Treatment (1)
+    '2':1,'3':1,'14':1,'15':1,'18':1,'19':1,'30':1,'31':1,
+    // Premolars → Root Canal Treatment (1)
+    '4':1,'5':1,'12':1,'13':1,'20':1,'21':1,'28':1,'29':1,
+    // Canines → Cosmetic Whitening (2)
+    '6':2,'11':2,'22':2,'27':2,
+    // Front Incisors → Cosmetic Whitening (2)
+    '7':2,'8':2,'9':2,'10':2,'23':2,'24':2,'25':2,'26':2
+  };
+
+  if (!teeth.length || !panel) return;
+
+  function activate(g) {
+    if (active) active.classList.remove('active-tooth');
+    g.classList.add('active-tooth');
+    active = g;
+    var num = g.dataset.tooth;
+    var name = g.dataset.name;
+    var desc = g.dataset.desc;
+    tipName.textContent = name;
+    tipNum.textContent = 'Tooth #' + num + ' — Universal Numbering';
+    tipDesc.textContent = desc;
+    tipBook.classList.add('visible');
+    panel.style.borderColor = 'rgba(59,130,246,0.5)';
+    panel.style.background = 'rgba(37,99,235,0.15)';
+  }
+
+  function bookTooth(g) {
+    var num = g.dataset.tooth;
+    var name = g.dataset.name;
+    // Auto-select service
+    if (serviceSelect && toothServiceMap[num] !== undefined) {
+      serviceSelect.value = toothServiceMap[num];
+    }
+    // Fill tooth field
+    if (toothInput) {
+      toothInput.value = 'Tooth #' + num + ' — ' + name;
+    }
+    // Smooth scroll to booking
+    var booking = document.getElementById('booking-section');
+    if (booking) {
+      booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  teeth.forEach(function(g) {
+    g.addEventListener('mouseenter', function() { activate(g); });
+    g.addEventListener('click', function() {
+      activate(g);
+      bookTooth(g);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+# PHP WordPress files (server-side only)
+*.php
+wp-config.php
+
+# WordPress core
+/wp-admin/
+/wp-includes/
+/wp-content/plugins/
+/wp-content/themes/twenty*/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+error_log
+
+# Node
+node_modules/
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Vercel
+.vercel/
